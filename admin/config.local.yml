@@ -1,0 +1,66 @@
+# Local and test config. Points at fictional samples so a local admin session
+# does not list existing personal posts.
+
+backend:
+  name: test-repo
+
+publish_mode: simple
+
+media_folder: samples/images
+public_folder: /images
+
+collections:
+  - name: sample_posts_md
+    label: Sample posts
+    folder: samples/prose
+    extension: md
+    create: true
+    fields:
+      - { label: Type, name: type, widget: string, default: Prose }
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string, required: false }
+      - {
+          label: Date,
+          name: date,
+          widget: datetime,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+        }
+      - { label: Category, name: category, widget: string, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: false, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: sample_posts_mdx
+    label: Sample MDX posts
+    folder: samples/prose
+    extension: mdx
+    create: true
+    fields:
+      - { label: Type, name: type, widget: string, default: Prose }
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string, required: false }
+      - {
+          label: Date,
+          name: date,
+          widget: datetime,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+        }
+      - { label: Category, name: category, widget: string, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: false, required: false }
+      - { label: Body, name: body, widget: markdown, modes: [raw] }
+
+  - name: sample_pages_md
+    label: Sample pages
+    folder: samples/pages
+    extension: md
+    create: true
+    fields:
+      - { label: Type, name: type, widget: string, default: Page }
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown }

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Locus</title>
+    <link>https://locusonx.com/</link>
+    <description>Personal website for a lousy AI engineer who sometimes has good ideas.</description>
+    <lastBuildDate>Wed, 30 Dec 2026 16:41:29 GMT</lastBuildDate>
+    <item>
+      <title>About</title>
+      <link>https://locusonx.com/pages/about</link>
+      <description>What this fictional sample site is for.</description>
+      <pubDate>Wed, 30 Dec 2026 16:41:29 GMT</pubDate>
+      <guid>https://locusonx.com/pages/about.md</guid>
+    </item>
+    <item>
+      <title>Home</title>
+      <link>https://locusonx.com/pages/home</link>
+      <description>Fictional sample home for the Locus writing demo.</description>
+      <pubDate>Wed, 30 Dec 2026 16:41:29 GMT</pubDate>
+      <guid>https://locusonx.com/pages/home.md</guid>
+    </item>
+    <item>
+      <title>Prose Index</title>
+      <link>https://locusonx.com/pages/prose</link>
+      <description>Sample posts in this demo.</description>
+      <pubDate>Wed, 30 Dec 2026 16:41:29 GMT</pubDate>
+      <guid>https://locusonx.com/pages/prose.md</guid>
+    </item>
+    <item>
+      <title>Paper kites at dusk</title>
+      <link>https://locusonx.com/prose/2026-12-01-paper-kites</link>
+      <description>A short fictional walk with two paper kites.</description>
+      <pubDate>Wed, 30 Dec 2026 16:41:29 GMT</pubDate>
+      <guid>https://locusonx.com/prose/2026-12-01-paper-kites.md</guid>
+    </item>
+    <item>
+      <title>The night bus timetable</title>
+      <link>https://locusonx.com/prose/2026-12-08-night-bus</link>
+      <description>A fictional note about missing the last bus on purpose.</description>
+      <pubDate>Wed, 30 Dec 2026 16:41:29 GMT</pubDate>
+      <guid>https://locusonx.com/prose/2026-12-08-night-bus.md</guid>
+    </item>
+    <item>
+      <title>A note with a component</title>
+      <link>https://locusonx.com/prose/2026-12-15-mdx-callout</link>
+      <description>Sample MDX post that renders a Callout component.</description>
+      <pubDate>Wed, 30 Dec 2026 16:41:29 GMT</pubDate>
+      <guid>https://locusonx.com/prose/2026-12-15-mdx-callout.mdx</guid>
+    </item>
+  </channel>
+</rss>

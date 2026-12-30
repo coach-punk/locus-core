@@ -1,0 +1,575 @@
+/*
+* Skeleton V2.0.4 with Modern Additions for Locus
+* Base: Dave Gamache (http://getskeleton.com)
+* Additions: CSS variables, auto dark mode, Geist fonts, and picture-frame lightbox
+*/
+
+/* Variables & Color Tokens
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f8fafc;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --code-bg: #f1f5f9;
+  --code-text: #0f172a;
+  --container-width: 960px;
+  --font-sans:
+    "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #090d16;
+    --bg-subtle: #111827;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #1e293b;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --code-bg: #151d2e;
+    --code-text: #e2e8f0;
+  }
+}
+
+/* Base Styles & Modern Reset
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+  background-color: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-size: 1.6em;
+  line-height: 1.65;
+  font-weight: 400;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grid System (Classic 12-Column Skeleton)
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+.container {
+  position: relative;
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.column,
+.columns {
+  width: 100%;
+  float: left;
+}
+
+@media (min-width: 550px) {
+  .container {
+    width: 85%;
+    padding: 0;
+  }
+  .column,
+  .columns {
+    margin-left: 4%;
+  }
+  .column:first-child,
+  .columns:first-child {
+    margin-left: 0;
+  }
+
+  .one.column,
+  .one.columns {
+    width: 4.66666666667%;
+  }
+  .two.columns {
+    width: 13.3333333333%;
+  }
+  .three.columns {
+    width: 22%;
+  }
+  .four.columns {
+    width: 30.6666666667%;
+  }
+  .five.columns {
+    width: 39.3333333333%;
+  }
+  .six.columns {
+    width: 48%;
+  }
+  .seven.columns {
+    width: 56.6666666667%;
+  }
+  .eight.columns {
+    width: 65.3333333333%;
+  }
+  .nine.columns {
+    width: 74%;
+  }
+  .ten.columns {
+    width: 82.6666666667%;
+  }
+  .eleven.columns {
+    width: 91.3333333333%;
+  }
+  .twelve.columns {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .one-third.column {
+    width: 30.6666666667%;
+  }
+  .two-thirds.column {
+    width: 65.3333333333%;
+  }
+  .one-half.column {
+    width: 48%;
+  }
+}
+
+/* Clearing
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+.container:after,
+.row:after,
+.u-cf {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Typography
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 1.2em;
+  margin-bottom: 0.6em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--text);
+}
+h1 {
+  font-size: 3.6rem;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 2.8rem;
+  line-height: 1.25;
+}
+h3 {
+  font-size: 2.2rem;
+  line-height: 1.3;
+}
+h4 {
+  font-size: 1.8rem;
+  line-height: 1.35;
+}
+h5 {
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+h6 {
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+/* Links
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* Buttons
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+.button,
+button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+  display: inline-block;
+  height: 38px;
+  padding: 0 24px;
+  color: var(--text);
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 38px;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.button:hover,
+button:hover,
+input[type="submit"]:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.button.button-primary,
+button.button-primary,
+input[type="submit"].button-primary {
+  color: #ffffff;
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+.button.button-primary:hover,
+button.button-primary:hover,
+input[type="submit"].button-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* Code & Preformatted Text
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+code {
+  padding: 0.2em 0.4em;
+  margin: 0 0.2rem;
+  font-size: 85%;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+}
+pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+pre > code {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+/* Lightbox Addition (Hooks into public/lightbox.js)
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+dialog.lightbox-dialog {
+  border: none;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+dialog.lightbox-dialog:not([open]) {
+  display: none;
+}
+.lightbox-wrapper {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lightbox-close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-close svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.lightbox-frame {
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000000;
+}
+.lightbox-frame-inner img {
+  display: block;
+  max-width: 88vw;
+  max-height: 80vh;
+  object-fit: contain;
+}
+.lightbox-caption {
+  padding: 12px 16px;
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-sans);
+  text-align: center;
+  background: #111827;
+}
+
+/* Forms
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+input[type="email"],
+input[type="number"],
+input[type="search"],
+input[type="text"],
+input[type="tel"],
+input[type="url"],
+input[type="password"],
+textarea,
+select {
+  height: 38px;
+  padding: 6px 10px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: none;
+  box-sizing: border-box;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1.5rem;
+}
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="search"]:focus,
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="url"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus {
+  border: 1px solid var(--accent);
+  outline: 0;
+}
+textarea {
+  min-height: 90px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+label,
+legend {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text);
+}
+fieldset {
+  padding: 0;
+  border-width: 0;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  display: inline;
+}
+label > .label-body {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-weight: normal;
+}
+form {
+  margin-bottom: 2.5rem;
+}
+
+/* Footnotes (remark-gfm → rehype)
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.footnotes {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 1.4rem;
+  color: var(--text-muted);
+}
+.footnotes ol {
+  margin-left: 1.5rem;
+}
+.footnotes li {
+  margin-bottom: 0.75rem;
+}
+a[data-footnote-ref] {
+  text-decoration: none;
+  font-size: 0.85em;
+  vertical-align: super;
+  line-height: 0;
+}
+a[data-footnote-backref] {
+  text-decoration: none;
+  margin-left: 0.25em;
+}
+
+/* Archive year/month index
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+.archive-list {
+  list-style: none;
+  padding-left: 0;
+  margin-left: 0;
+}
+.archive-year-row {
+  margin-bottom: 0.85rem;
+  line-height: 1.8;
+}
+.archive-year-label {
+  margin-right: 0.35em;
+}
+.archive-list-months {
+  display: inline;
+}
+.archive-month {
+  display: inline-block;
+  margin-right: 0.85em;
+}
+.archive-month:last-child {
+  margin-right: 0;
+}
+.archive-month.month-inactive {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Site header nav (horizontal • separators)
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+.site-menu .nav-list,
+.nav-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.site-menu .nav-list li,
+.nav-list li {
+  display: inline;
+}
+.site-menu .nav-list li + li::before,
+.nav-list li + li::before {
+  content: " • ";
+  color: var(--text-muted);
+}
+
+/* Utilities
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+.u-full-width {
+  width: 100%;
+  box-sizing: border-box;
+}
+.u-max-full-width {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.u-pull-right {
+  float: right;
+}
+.u-pull-left {
+  float: left;
+}
+
+/* Site header: brand left, Pagefind trigger right */
+.site-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-header-brand {
+  min-width: 0;
+  flex: 1;
+}
+
+.site-header-search {
+  flex: 0 0 auto;
+  padding-top: 0.35rem;
+}
+
+@media (max-width: 550px) {
+  .site-header-top {
+    flex-wrap: wrap;
+  }
+
+  .site-header-search {
+    width: 100%;
+  }
+}
+
+/*
+ * Pagefind Component UI theming (--pf-* only; host styles do not cascade).
+ * Subtle modal panel tint: slightly off --bg so the overlay reads as a layer.
+ */
+:root {
+  --pf-text: var(--text);
+  --pf-text-secondary: var(--text-muted);
+  --pf-text-muted: var(--text-muted);
+  --pf-background: color-mix(in srgb, var(--bg-subtle) 85%, var(--accent) 15%);
+  --pf-border: var(--border);
+  --pf-border-focus: var(--accent);
+  --pf-hover: var(--bg-subtle);
+  --pf-mark: var(--text);
+  --pf-outline-focus: var(--accent);
+  --pf-font: inherit;
+  --pf-modal-backdrop: color-mix(in srgb, var(--text) 35%, transparent);
+  --pf-border-radius: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pf-background: color-mix(in srgb, var(--bg-subtle) 88%, var(--accent) 12%);
+    --pf-modal-backdrop: color-mix(in srgb, #000 55%, transparent);
+  }
+}
