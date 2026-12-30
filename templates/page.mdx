@@ -1,0 +1,35 @@
+import Header from "./header.mdx";
+import Menu from "./menu.mdx";
+import Sidebar from "./sidebar.mdx";
+import Footer from "./footer.mdx";
+
+export default function PageLayout({ children, showSidebar = true }) {
+  return (
+    <div className="container">
+      <div className="row header-section">
+        <div className="twelve columns">
+          <Header />
+          <Menu />
+        </div>
+      </div>
+
+      <div className="row main-section">
+        {showSidebar && (
+          <aside className="four columns">
+            <Sidebar />
+          </aside>
+        )}
+        <main className={showSidebar ? "eight columns" : "twelve columns"}>
+          {children}
+        </main>
+      </div>
+
+      <div className="row footer-section">
+        <div className="twelve columns">
+          <Footer />
+        </div>
+      </div>
+    </div>
+
+);
+}

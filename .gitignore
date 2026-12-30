@@ -1,0 +1,38 @@
+# deps & build
+node_modules/
+dist/
+dist-demo/
+admin-dist/
+
+# env
+.env
+.env.*
+!.env.example
+
+# local tooling
+/import
+.agents
+.codestudio
+.grok
+.lavish
+
+# OS
+.DS_Store
+Thumbs.db
+
+# deploy / cache / search
+.wrangler/
+.vercel/
+.cache/
+coverage/
+*.log
+pagefind/
+public/pagefind/
+
+# staging / scratch (root only)
+/images/
+
+# AI wiki / local content (per AGENTS.md)
+content/
+.llm-wiki/
+.vitest/

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Locus</title>
+    <meta
+      name="description"
+      content="A small tool for writing and publishing sites from Markdown and MDX."
+    />
+    <meta name="author" content="Locus" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/skeleton.css" />
+    <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
+    <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      .tag-chip {
+        display: inline-block;
+        padding: 2px 8px;
+        font-size: 1.1rem;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        color: var(--text);
+        text-decoration: none;
+        margin: 0 4px 4px 0;
+        transition: all 0.15s ease;
+      }
+      .tag-chip:hover,
+      .tag-chip.active {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .category-badge {
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 1.1rem;
+        color: var(--accent);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header Component -->
+      <header class="row site-header" style="margin-top: 50px; margin-bottom: 30px">
+        <div class="twelve columns">
+          <div class="site-header-top">
+            <div class="site-header-brand">
+              <h1 class="site-title" style="margin-bottom: 0.5rem">
+                <a href="/" style="text-decoration: none; color: var(--text)">
+                  <span style="font-weight: bold; color: var(--accent)">&#923;</span> Locus
+                </a>
+              </h1>
+              <p style="color: var(--text-muted); margin-top: 0; font-size: 1.5rem">
+                Personal website for a lousy AI engineer who sometimes has good ideas.
+              </p>
+            </div>
+            <div class="site-header-search">
+              <pagefind-modal-trigger
+                placeholder="search"
+                shortcut="mod+k"
+              ></pagefind-modal-trigger>
+            </div>
+          </div>
+          <nav id="header-nav" aria-label="Main Navigation" style="margin-top: 15px">
+            <!-- HEADER_NAV_START -->
+            <a href="/">Home</a> &bull; <a href="/about">About</a> &bull;
+            <a href="/prose">Prose Index</a>
+            <!-- HEADER_NAV_END -->
+          </nav>
+          <pagefind-modal></pagefind-modal>
+          <hr style="margin-top: 25px; border-color: var(--border)" />
+        </div>
+      </header>
+
+      <div class="row">
+        <!-- Left Sidebar (4 columns) -->
+        <aside class="four columns" id="sidebar-container">
+          <div>
+            <!-- Recent Prose Posts section -->
+            <h4 style="margin-top: 0">Recent Writings</h4>
+            <ul
+              id="sidebar-recent-posts"
+              style="list-style: none; padding-left: 0; font-size: 1.4rem"
+            >
+              <!-- SIDEBAR_POSTS_START -->
+              <li style="margin-bottom: 0.75rem">
+                <a href="/prose/2026-12-15-mdx-callout">A note with a component</a>
+              </li>
+              <li style="margin-bottom: 0.75rem">
+                <a href="/prose/2026-12-08-night-bus">The night bus timetable</a>
+              </li>
+              <li style="margin-bottom: 0.75rem">
+                <a href="/prose/2026-12-01-paper-kites">Paper kites at dusk</a>
+              </li>
+              <!-- SIDEBAR_POSTS_END -->
+            </ul>
+
+            <!-- Tags section -->
+            <h4 style="margin-top: 30px">Tags</h4>
+            <div id="sidebar-tags" style="display: flex; flex-wrap: wrap; gap: 4px">
+              <!-- SIDEBAR_TAGS_START -->
+              <a
+                href="/?tag=sample"
+                style="
+                  display: inline-block;
+                  padding: 2px 8px;
+                  font-size: 1.1rem;
+                  border-radius: 4px;
+                  border: 1px solid var(--border);
+                  color: var(--text);
+                  text-decoration: none;
+                  margin: 0 4px 4px 0;
+                "
+                >#sample</a
+              ><a
+                href="/?tag=mdx"
+                style="
+                  display: inline-block;
+                  padding: 2px 8px;
+                  font-size: 1.1rem;
+                  border-radius: 4px;
+                  border: 1px solid var(--border);
+                  color: var(--text);
+                  text-decoration: none;
+                  margin: 0 4px 4px 0;
+                "
+                >#mdx</a
+              ><a
+                href="/?tag=fiction"
+                style="
+                  display: inline-block;
+                  padding: 2px 8px;
+                  font-size: 1.1rem;
+                  border-radius: 4px;
+                  border: 1px solid var(--border);
+                  color: var(--text);
+                  text-decoration: none;
+                  margin: 0 4px 4px 0;
+                "
+                >#fiction</a
+              >
+              <!-- SIDEBAR_TAGS_END -->
+            </div>
+
+            <!-- Quick Links -->
+            <h4 style="margin-top: 30px">About</h4>
+            <p style="font-size: 1.3rem; color: var(--text-muted); margin-bottom: 0.5rem">
+              Sample pages for trying the Locus build.
+            </p>
+            <ul style="list-style: none; padding-left: 0; font-size: 1.3rem">
+              <li>&rarr; <a href="/about">About</a></li>
+              <li>&rarr; <a href="/rss.xml">RSS Feed</a></li>
+              <li>&rarr; <a href="/sitemap.xml">Sitemap</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Main Content (8 columns) -->
+        <main class="eight columns">
+          <!-- Universal View Container for every page on the site -->
+          <div id="view-container">
+            <!-- Dynamic container tracking pages/home.md -->
+            <article id="home-content">
+              <!-- HOME_CONTENT_START -->
+              <h2 style="margin-top: 2rem">Sample writing desk</h2>
+              <p>
+                This demo is built only from fictional sample posts. It shows how Locus turns
+                Markdown and MDX into a static site.
+              </p>
+              <!-- HOME_CONTENT_END -->
+            </article>
+
+            <hr style="margin: 40px 0; border-color: var(--border)" />
+
+            <!-- Dynamic list of recent blog posts -->
+            <section id="recent-posts-section">
+              <h3 style="margin-bottom: 1.5rem">Recent Writings &amp; Posts</h3>
+              <div id="recent-posts-list">
+                <!-- RECENT_POSTS_START -->
+                <div class="recent-posts-grid">
+                  <article
+                    class="post-card"
+                    style="
+                      margin-bottom: 2rem;
+                      padding-bottom: 1.5rem;
+                      border-bottom: 1px solid var(--border);
+                    "
+                  >
+                    <div style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 0.3rem">
+                      <time>Dec 15, 2026</time> &bull;
+                      <span
+                        style="
+                          text-transform: uppercase;
+                          letter-spacing: 0.05em;
+                          font-size: 1.1rem;
+                          color: var(--accent);
+                        "
+                        >blogs</span
+                      >
+                    </div>
+                    <h4 style="margin: 0 0 0.5rem 0; font-size: 2rem">
+                      <a
+                        href="/prose/2026-12-15-mdx-callout"
+                        style="text-decoration: none; color: var(--text)"
+                        >A note with a component</a
+                      >
+                    </h4>
+                    <p style="margin: 0 0 0.5rem 0; color: var(--text-muted); font-size: 1.4rem">
+                      Sample MDX post that renders a Callout component.
+                    </p>
+                    <div style="margin-top: 0.4rem">
+                      <a
+                        href="/?tag=sample"
+                        style="
+                          font-size: 1.1rem;
+                          color: var(--accent);
+                          margin-right: 6px;
+                          text-decoration: none;
+                        "
+                        >#sample</a
+                      ><a
+                        href="/?tag=mdx"
+                        style="
+                          font-size: 1.1rem;
+                          color: var(--accent);
+                          margin-right: 6px;
+                          text-decoration: none;
+                        "
+                        >#mdx</a
+                      >
+                    </div>
+                  </article>
+                  <article
+                    class="post-card"
+                    style="
+                      margin-bottom: 2rem;
+                      padding-bottom: 1.5rem;
+                      border-bottom: 1px solid var(--border);
+                    "
+                  >
+                    <div style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 0.3rem">
+                      <time>Dec 8, 2026</time> &bull;
+                      <span
+                        style="
+                          text-transform: uppercase;
+                          letter-spacing: 0.05em;
+                          font-size: 1.1rem;
+                          color: var(--accent);
+                        "
+                        >blogs</span
+                      >
+                    </div>
+                    <h4 style="margin: 0 0 0.5rem 0; font-size: 2rem">
+                      <a
+                        href="/prose/2026-12-08-night-bus"
+                        style="text-decoration: none; color: var(--text)"
+                        >The night bus timetable</a
+                      >
+                    </h4>
+                    <p style="margin: 0 0 0.5rem 0; color: var(--text-muted); font-size: 1.4rem">
+                      A fictional note about missing the last bus on purpose.
+                    </p>
+                    <div style="margin-top: 0.4rem">
+                      <a
+                        href="/?tag=sample"
+                        style="
+                          font-size: 1.1rem;
+                          color: var(--accent);
+                          margin-right: 6px;
+                          text-decoration: none;
+                        "
+                        >#sample</a
+                      ><a
+                        href="/?tag=fiction"
+                        style="
+                          font-size: 1.1rem;
+                          color: var(--accent);
+                          margin-right: 6px;
+                          text-decoration: none;
+                        "
+                        >#fiction</a
+                      >
+                    </div>
+                  </article>
+                  <article
+                    class="post-card"
+                    style="
+                      margin-bottom: 2rem;
+                      padding-bottom: 1.5rem;
+                      border-bottom: 1px solid var(--border);
+                    "
+                  >
+                    <div style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 0.3rem">
+                      <time>Dec 1, 2026</time> &bull;
+                      <span
+                        style="
+                          text-transform: uppercase;
+                          letter-spacing: 0.05em;
+                          font-size: 1.1rem;
+                          color: var(--accent);
+                        "
+                        >blogs</span
+                      >
+                    </div>
+                    <h4 style="margin: 0 0 0.5rem 0; font-size: 2rem">
+                      <a
+                        href="/prose/2026-12-01-paper-kites"
+                        style="text-decoration: none; color: var(--text)"
+                        >Paper kites at dusk</a
+                      >
+                    </h4>
+                    <p style="margin: 0 0 0.5rem 0; color: var(--text-muted); font-size: 1.4rem">
+                      A short fictional walk with two paper kites.
+                    </p>
+                    <div style="margin-top: 0.4rem">
+                      <a
+                        href="/?tag=sample"
+                        style="
+                          font-size: 1.1rem;
+                          color: var(--accent);
+                          margin-right: 6px;
+                          text-decoration: none;
+                        "
+                        >#sample</a
+                      ><a
+                        href="/?tag=fiction"
+                        style="
+                          font-size: 1.1rem;
+                          color: var(--accent);
+                          margin-right: 6px;
+                          text-decoration: none;
+                        "
+                        >#fiction</a
+                      >
+                    </div>
+                  </article>
+                </div>
+                <!-- RECENT_POSTS_END -->
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+
+      <!-- Footer Component -->
+      <footer
+        class="row"
+        style="
+          margin-top: 60px;
+          margin-bottom: 40px;
+          padding-top: 20px;
+          border-top: 1px solid var(--border);
+          font-size: 1.3rem;
+          color: var(--text-muted);
+        "
+      >
+        <div class="six columns">
+          <p>&copy; 2026 Locus. Open Knowledge Format 0.2.</p>
+        </div>
+        <div class="six columns u-pull-right" style="text-align: right">
+          <p>
+            <a href="/rss.xml">RSS</a> &bull;
+            <a href="/sitemap.xml">Sitemap</a>
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/scripts/app.js"></script>
+  </body>
+</html>

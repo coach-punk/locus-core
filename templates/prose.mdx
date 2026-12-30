@@ -1,0 +1,15 @@
+export default function ProseLayout({ children, meta = {} }) {
+  return (
+    <article className="prose-entry">
+      <header className="prose-header">
+        <h2>{meta.title || "Untitled"}</h2>
+        {meta.date && (
+          <div className="prose-meta">
+            <time>{meta.date}</time>
+          </div>
+        )}
+      </header>
+      <div className="prose-content">{children}</div>
+    </article>
+  );
+}

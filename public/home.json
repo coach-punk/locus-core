@@ -1,0 +1,7 @@
+{
+  "title": "Home",
+  "description": "Fictional sample home for the Locus writing demo.",
+  "date": "2026-12-01",
+  "bodyHtml": "<h2 style=\"margin-top: 2rem;\">Sample writing desk</h2>\n<p>This demo is built only from fictional sample posts. It shows how Locus turns Markdown and MDX into a static site.</p>",
+  "url": "/"
+}

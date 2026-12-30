@@ -1,0 +1,50 @@
+[
+  {
+    "id": "pages/about",
+    "slug": "about",
+    "title": "About",
+    "description": "What this fictional sample site is for.",
+    "date": "2026-12-01",
+    "type": "Page",
+    "url": "/about",
+    "inNav": true,
+    "inSidebar": true,
+    "bodyHtml": "<h2 style=\"margin-top: 2rem;\">About this sample</h2>\n<p>These pages are invented examples. They exist so a demo build can run without using the rest of the repository content.</p>"
+  },
+  {
+    "id": "pages/home",
+    "slug": "home",
+    "title": "Home",
+    "description": "Fictional sample home for the Locus writing demo.",
+    "date": "2026-12-01",
+    "type": "Page",
+    "url": "/",
+    "inNav": true,
+    "inSidebar": true,
+    "bodyHtml": "<h2 style=\"margin-top: 2rem;\">Sample writing desk</h2>\n<p>This demo is built only from fictional sample posts. It shows how Locus turns Markdown and MDX into a static site.</p>"
+  },
+  {
+    "id": "pages/prose",
+    "slug": "prose",
+    "title": "Prose Index",
+    "description": "Sample posts in this demo.",
+    "date": "2026-12-01",
+    "type": "Page",
+    "url": "/prose",
+    "inNav": true,
+    "inSidebar": true,
+    "bodyHtml": "<h2 style=\"margin-top: 2rem;\">Prose</h2>\n<p>Fictional sample posts:</p>\n<ul style=\"margin-left: 1.5rem; margin-bottom: 1.5rem;\">\n<li><a href=\"/prose/2026-12-01-paper-kites\">Paper kites at dusk</a></li>\n<li><a href=\"/prose/2026-12-08-night-bus\">The night bus timetable</a></li>\n<li><a href=\"/prose/2026-12-15-mdx-callout\">A note with a component</a></li>\n</ul>"
+  },
+  {
+    "id": "pages/year/2026-12",
+    "slug": "year/2026-12",
+    "title": "December 2026",
+    "description": "",
+    "date": "",
+    "type": "Page",
+    "url": "/year/2026-12",
+    "inNav": false,
+    "inSidebar": false,
+    "bodyHtml": "<h2 style=\"margin-top: 2rem;\">December 2026</h2>\n<ul style=\"margin-left: 1.5rem; margin-bottom: 1.5rem;\">\n  <li><a href=\"/prose/2026-12-01-paper-kites\"><strong>Paper kites at dusk</strong></a> - A short fictional walk with two paper kites.</li>\n  <li><a href=\"/prose/2026-12-08-night-bus\"><strong>The night bus timetable</strong></a> - A fictional note about missing the last bus on purpose.</li>\n  <li><a href=\"/prose/2026-12-15-mdx-callout\"><strong>A note with a component</strong></a> - Sample MDX post that renders a Callout component.</li>\n</ul>"
+  }
+]

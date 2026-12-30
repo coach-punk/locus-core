@@ -1,0 +1,196 @@
+# Production-shaped config. Placeholders only. Review before any deploy.
+
+backend:
+  name: github
+  repo: coach-punk/locus-core
+  branch: main
+  base_url: https://YOUR_AUTHENTICATOR_HOST
+  auth_methods: [oauth]
+
+publish_mode: editorial_workflow
+
+media_folder: public
+public_folder: /images
+
+collections:
+  - name: posts_md
+    label: Posts
+    folder: samples/prose
+    extension: md
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: Type, name: type, widget: string, default: Prose }
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string, required: false }
+      - {
+          label: Date,
+          name: date,
+          widget: datetime,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+        }
+      - {
+          label: Modified,
+          name: modified,
+          widget: datetime,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+        }
+      - { label: Category, name: category, widget: string, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: false, required: false }
+      - { label: Hidden, name: hidden, widget: boolean, default: false, required: false }
+      - { label: Also hidden, name: ishidden, widget: boolean, required: false }
+      - { label: Generated, name: generated, widget: hidden }
+      - { label: Tweet ID, name: tweet_id, widget: hidden }
+      - { label: Favorites, name: favorites, widget: hidden }
+      - { label: Episodes, name: episodes, widget: hidden }
+      - { label: Retweets, name: retweets, widget: hidden }
+      - label: Sources
+        name: sources
+        widget: list
+        required: false
+        fields:
+          - { label: ID, name: id, widget: string, required: false }
+          - { label: Resource, name: resource, widget: string, required: false }
+          - { label: Title, name: title, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown, modes: [raw] }
+
+  - name: posts_mdx
+    label: MDX posts
+    folder: samples/prose
+    extension: mdx
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: Type, name: type, widget: string, default: Prose }
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string, required: false }
+      - {
+          label: Date,
+          name: date,
+          widget: datetime,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+        }
+      - {
+          label: Modified,
+          name: modified,
+          widget: datetime,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+        }
+      - { label: Category, name: category, widget: string, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: false, required: false }
+      - { label: Hidden, name: hidden, widget: boolean, default: false, required: false }
+      - { label: Also hidden, name: ishidden, widget: boolean, required: false }
+      - { label: Generated, name: generated, widget: hidden }
+      - { label: Tweet ID, name: tweet_id, widget: hidden }
+      - { label: Favorites, name: favorites, widget: hidden }
+      - { label: Episodes, name: episodes, widget: hidden }
+      - { label: Retweets, name: retweets, widget: hidden }
+      - label: Sources
+        name: sources
+        widget: list
+        required: false
+        fields:
+          - { label: ID, name: id, widget: string, required: false }
+          - { label: Resource, name: resource, widget: string, required: false }
+          - { label: Title, name: title, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown, modes: [raw] }
+
+  - name: pages_md
+    label: Pages
+    folder: samples/pages
+    extension: md
+    create: true
+    fields:
+      - { label: Type, name: type, widget: string, default: Page }
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string, required: false }
+      - {
+          label: Date,
+          name: date,
+          widget: datetime,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+        }
+      - {
+          label: Modified,
+          name: modified,
+          widget: datetime,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+        }
+      - { label: Category, name: category, widget: string, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: false, required: false }
+      - { label: Hidden, name: hidden, widget: boolean, default: false, required: false }
+      - { label: Also hidden, name: ishidden, widget: boolean, required: false }
+      - { label: Generated, name: generated, widget: hidden }
+      - { label: Tweet ID, name: tweet_id, widget: hidden }
+      - { label: Favorites, name: favorites, widget: hidden }
+      - { label: Episodes, name: episodes, widget: hidden }
+      - { label: Retweets, name: retweets, widget: hidden }
+      - label: Sources
+        name: sources
+        widget: list
+        required: false
+        fields:
+          - { label: ID, name: id, widget: string, required: false }
+          - { label: Resource, name: resource, widget: string, required: false }
+          - { label: Title, name: title, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown, modes: [raw] }
+
+  - name: pages_mdx
+    label: MDX pages
+    folder: samples/pages
+    extension: mdx
+    create: true
+    fields:
+      - { label: Type, name: type, widget: string, default: Page }
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string, required: false }
+      - {
+          label: Date,
+          name: date,
+          widget: datetime,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+        }
+      - {
+          label: Modified,
+          name: modified,
+          widget: datetime,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+        }
+      - { label: Category, name: category, widget: string, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: false, required: false }
+      - { label: Hidden, name: hidden, widget: boolean, default: false, required: false }
+      - { label: Also hidden, name: ishidden, widget: boolean, required: false }
+      - { label: Generated, name: generated, widget: hidden }
+      - { label: Tweet ID, name: tweet_id, widget: hidden }
+      - { label: Favorites, name: favorites, widget: hidden }
+      - { label: Episodes, name: episodes, widget: hidden }
+      - { label: Retweets, name: retweets, widget: hidden }
+      - label: Sources
+        name: sources
+        widget: list
+        required: false
+        fields:
+          - { label: ID, name: id, widget: string, required: false }
+          - { label: Resource, name: resource, widget: string, required: false }
+          - { label: Title, name: title, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown, modes: [raw] }

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "prose/2026-12-15-mdx-callout",
+    "title": "A note with a component",
+    "description": "Sample MDX post that renders a Callout component.",
+    "date": "2026-12-15",
+    "type": "Prose",
+    "category": "blogs",
+    "tags": ["sample", "mdx"],
+    "url": "/prose/2026-12-15-mdx-callout",
+    "bodyHtml": "<p>This sample post is MDX. The block below is a component, not raw HTML typed by hand.</p>\n<aside class=\"mdx-callout\"><strong class=\"mdx-callout-title\">Sample component</strong><p>If this sentence appears inside a callout, the MDX compiler rendered the component.</p></aside>\n<div class=\"mdx-note\"><p>Markdown still works beside components, including <strong>emphasis</strong> and a <a href=\"/about\">sample link</a>.</p></div>"
+  },
+  {
+    "id": "prose/2026-12-08-night-bus",
+    "title": "The night bus timetable",
+    "description": "A fictional note about missing the last bus on purpose.",
+    "date": "2026-12-08",
+    "type": "Prose",
+    "category": "blogs",
+    "tags": ["sample", "fiction"],
+    "url": "/prose/2026-12-08-night-bus",
+    "bodyHtml": "<p>The printed timetable said the last bus left at 11:40. The sample narrator waited until 11:41 anyway, then walked home under a paper moon.</p>\n<p>This post is Markdown only. It is not based on a real route, city, or person.</p>"
+  },
+  {
+    "id": "prose/2026-12-01-paper-kites",
+    "title": "Paper kites at dusk",
+    "description": "A short fictional walk with two paper kites.",
+    "date": "2026-12-01",
+    "type": "Prose",
+    "category": "blogs",
+    "tags": ["sample", "fiction"],
+    "url": "/prose/2026-12-01-paper-kites",
+    "bodyHtml": "<p>The hill behind the library was empty except for two paper kites and a thermos of tea.</p>\n<p>Nobody in this story is a real person. The kites, the hill, and the tea are here so the sample build has a plain Markdown post to publish.</p>"
+  }
+]
