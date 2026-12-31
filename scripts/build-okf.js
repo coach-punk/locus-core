@@ -242,7 +242,15 @@ function generateSitemap(concepts) {
 
 function generateMonthlyArchives(concepts) {
   const archiveDir = yearArchiveDir(ROOT_DIR);
-  if (!fs.existsSync(archiveDir)) fs.mkdirSync(archiveDir, { recursive: true });
+  if (fs.existsSync(archiveDir)) {
+    for (const file of fs.readdirSync(archiveDir)) {
+      if (file.endsWith(".md") || file.endsWith(".mdx")) {
+        fs.rmSync(path.join(archiveDir, file), { force: true });
+      }
+    }
+  } else {
+    fs.mkdirSync(archiveDir, { recursive: true });
+  }
 
   const prosePosts = concepts
     .filter((c) => c.relPath.startsWith("prose/"))
@@ -348,13 +356,15 @@ function updateDynamicHomeAndPosts(concepts) {
   if (fs.existsSync(homePath)) {
     const homeContent = fs.readFileSync(homePath, "utf8");
     const { data, body } = parseFrontmatter(homeContent);
-    homeData = {
-      title: data.title || "Locus",
-      description: data.description || "",
-      date: data.date || "",
-      bodyHtml: prefixHtmlUrls(renderContent(body, `${pagesDir()}/home.md`)),
-      url: withBase("/"),
-    };
+    if (!data.draft) {
+      homeData = {
+        title: data.title || "Locus",
+        description: data.description || "",
+        date: data.date || "",
+        bodyHtml: prefixHtmlUrls(renderContent(body, `${pagesDir()}/home.md`)),
+        url: withBase("/"),
+      };
+    }
   }
 
   writeFileIfChanged(path.join(publicDir, "home.json"), JSON.stringify(homeData, null, 2) + "\n");
@@ -391,6 +401,7 @@ function updateDynamicHomeAndPosts(concepts) {
       const filePath = path.join(yearDir, file);
       const content = fs.readFileSync(filePath, "utf8");
       const { data, body } = parseFrontmatter(content);
+      if (data.draft) continue;
       allPages.push({
         id: `pages/year/${baseName}`,
         slug: `year/${baseName}`,
