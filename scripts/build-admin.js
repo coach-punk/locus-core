@@ -34,7 +34,11 @@ function main() {
   fs.copyFileSync(path.join(ROOT, "admin", "index.html"), path.join(OUT, "index.html"));
   fs.copyFileSync(path.join(ROOT, "admin", "_headers"), path.join(OUT, "_headers"));
   const configName = LOCAL ? "config.local.yml" : "config.yml";
-  fs.copyFileSync(path.join(ROOT, "admin", configName), path.join(OUT, "config.yml"));
+  const configText = fs.readFileSync(path.join(ROOT, "admin", configName), "utf8");
+  if (!LOCAL && /YOUR_AUTHENTICATOR_HOST/.test(configText)) {
+    throw new Error("Production admin config still contains the placeholder authenticator host");
+  }
+  fs.writeFileSync(path.join(OUT, "config.yml"), configText);
   fs.writeFileSync(path.join(OUT, "robots.txt"), "User-agent: *\nDisallow: /\n", "utf8");
   console.log(`Built admin output in admin-dist/ using ${configName}`);
 }

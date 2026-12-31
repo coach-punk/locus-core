@@ -554,7 +554,29 @@ function parseMode(argv) {
  * Main build-time execution.
  * @param {"full" | "targeted"} mode
  */
+const RASTER_IMAGE = /\.(jpe?g|png|webp|gif)$/i;
+const MAX_MEDIA_BYTES = 2097152;
+
+function assertMediaFolder(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const name of fs.readdirSync(dir)) {
+    const filePath = path.join(dir, name);
+    const stat = fs.statSync(filePath);
+    if (stat.isDirectory()) {
+      assertMediaFolder(filePath);
+      continue;
+    }
+    if (!RASTER_IMAGE.test(name) || stat.size > MAX_MEDIA_BYTES) {
+      throw new Error(
+        `Media file is not a size-capped raster image: ${path.relative(ROOT_DIR, filePath)}`,
+      );
+    }
+  }
+}
+
 function main(mode = "full") {
+  assertMediaFolder(path.join(ROOT_DIR, "public", "images"));
+  assertMediaFolder(path.join(ROOT_DIR, "samples", "images"));
   console.log("⚡ [OKF 0.2] Scanning knowledge concepts...");
   const concepts = collectConcepts();
   const published = concepts.filter((c) => !c.draft);

@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { normalizeBase, stripBase } from "./site-config.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -29,15 +29,39 @@ const TYPES = {
   ".webmanifest": "application/manifest+json",
 };
 
+const SECURITY_HEADERS = {
+  "X-Frame-Options": "DENY",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy":
+    "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()",
+  "Cross-Origin-Resource-Policy": "same-origin",
+  "Content-Security-Policy":
+    "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+};
+
 function send(res, status, body, type = "text/plain; charset=utf-8") {
-  res.writeHead(status, { "Content-Type": type, "Cache-Control": "no-store" });
+  res.writeHead(status, {
+    "Content-Type": type,
+    "Cache-Control": "no-store",
+    ...SECURITY_HEADERS,
+  });
   res.end(body);
 }
 
-function safeJoin(rel) {
+function containedPath(root, candidate) {
+  const rel = path.relative(root, candidate);
+  return rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel));
+}
+
+export function safeJoin(rel) {
   const resolved = path.resolve(DIST, rel);
-  if (!resolved.startsWith(DIST)) return null;
-  return resolved;
+  if (!containedPath(DIST, resolved)) return null;
+  if (!fs.existsSync(resolved)) return resolved;
+  const realRoot = fs.realpathSync(DIST);
+  const realFile = fs.realpathSync(resolved);
+  if (!containedPath(realRoot, realFile)) return null;
+  return realFile;
 }
 
 const server = http.createServer((req, res) => {
@@ -52,7 +76,11 @@ const server = http.createServer((req, res) => {
   if (rel === "/") rel = "/index.html";
 
   const filePath = safeJoin(rel.replace(/^\//, ""));
-  if (filePath && fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+  if (filePath === null) {
+    send(res, 404, "Not found");
+    return;
+  }
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
     const ext = path.extname(filePath);
     send(res, 200, fs.readFileSync(filePath), TYPES[ext] || "application/octet-stream");
     return;
@@ -66,6 +94,9 @@ const server = http.createServer((req, res) => {
   send(res, 404, "Not found");
 });
 
-server.listen(PORT, "127.0.0.1", () => {
-  console.log(`Serving ${DIST} at http://127.0.0.1:${PORT}${BASE === "/" ? "/" : BASE}`);
-});
+const entry = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : "";
+if (entry === import.meta.url) {
+  server.listen(PORT, "127.0.0.1", () => {
+    console.log(`Serving ${DIST} at http://127.0.0.1:${PORT}${BASE === "/" ? "/" : BASE}`);
+  });
+}

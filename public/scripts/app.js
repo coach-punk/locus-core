@@ -355,7 +355,11 @@ document.addEventListener("submit", (e) => {
       return;
     }
 
-    const recipient = ["yeouch", "duck.com"].join("@");
+    const recipient = document.querySelector('meta[name="locus-contact"]')?.content?.trim() || "";
+    if (!recipient) {
+      alert("Contact is not configured.");
+      return;
+    }
     let mailto = `mailto:${recipient}?subject=${encodeURIComponent(reason + " - " + email)}&body=${encodeURIComponent(message)}`;
     if (copy && email) {
       mailto += `&cc=${encodeURIComponent(email)}`;
