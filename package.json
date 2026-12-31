@@ -27,11 +27,11 @@
     "remark-rehype": "^11.1.2",
     "sanitize-html": "2.19.0",
     "unified": "^11.0.5",
-    "unist-util-visit": "^5.1.0"
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
     "@sveltia/cms": "5.27.0",
-    "pagefind": "^1.5.2",
+    "pagefind": "^1.6.0",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
