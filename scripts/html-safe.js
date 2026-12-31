@@ -1,6 +1,10 @@
 /**
  * HTML / URL / XML escaping and sanitization for the static build and feeds.
+ * sanitizeHtml uses sanitize-html, a parser-based allowlist. safeUrl stays the
+ * scheme check used by the sanitizer and by callers that only need a URL.
  */
+
+import sanitize from "sanitize-html";
 
 export function escapeHtml(value) {
   return String(value ?? "")
@@ -43,26 +47,136 @@ export function safeUrl(url) {
   return "#";
 }
 
+const ALLOWED_TAGS = [
+  "a",
+  "aside",
+  "blockquote",
+  "br",
+  "button",
+  "code",
+  "div",
+  "em",
+  "figcaption",
+  "figure",
+  "form",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "hr",
+  "img",
+  "input",
+  "label",
+  "li",
+  "ol",
+  "option",
+  "p",
+  "pre",
+  "section",
+  "select",
+  "span",
+  "strong",
+  "sub",
+  "sup",
+  "table",
+  "tbody",
+  "td",
+  "textarea",
+  "th",
+  "thead",
+  "tr",
+  "ul",
+  "video",
+];
+
+const ALLOWED_ATTRIBUTES = {
+  a: [
+    "href",
+    "name",
+    "id",
+    "class",
+    "style",
+    "target",
+    "rel",
+    "aria-describedby",
+    "aria-label",
+    "data-footnote-ref",
+    "data-footnote-backref",
+  ],
+  aside: ["class", "style"],
+  blockquote: ["class", "style"],
+  button: ["type", "class", "style"],
+  code: ["class", "style"],
+  div: ["class", "style", "id"],
+  figure: ["class", "style"],
+  figcaption: ["class", "style"],
+  form: ["id", "class", "style", "action", "method"],
+  h2: ["class", "style", "id"],
+  h3: ["class", "style", "id"],
+  h4: ["class", "style", "id"],
+  h5: ["class", "style", "id"],
+  h6: ["class", "style", "id"],
+  img: ["src", "alt", "class", "style", "width", "height"],
+  input: [
+    "type",
+    "class",
+    "style",
+    "id",
+    "name",
+    "placeholder",
+    "required",
+    "checked",
+    "value",
+    "tabindex",
+    "autocomplete",
+  ],
+  label: ["for", "class", "style"],
+  li: ["class", "style", "id"],
+  ol: ["class", "style"],
+  option: ["value", "selected"],
+  p: ["class", "style"],
+  pre: ["class", "style"],
+  section: ["class", "style", "id", "data-footnotes"],
+  select: ["class", "style", "id", "name", "required"],
+  span: ["class", "style"],
+  table: ["class", "style"],
+  td: ["class", "style", "colspan", "rowspan"],
+  textarea: ["class", "style", "id", "name", "required"],
+  th: ["class", "style", "colspan", "rowspan"],
+  ul: ["class", "style"],
+  video: ["controls", "src", "class", "style"],
+  "*": ["class", "id"],
+};
+
+function safeStyle(style) {
+  const value = String(style ?? "");
+  if (/javascript:|vbscript:|expression\s*\(|url\s*\(/i.test(value)) return "";
+  return value;
+}
+
 /**
- * Strip dangerous tags/handlers and rewrite unsafe URLs in HTML.
- * Keeps common content + contact-form markup intact.
+ * Keep approved markup only. Unsafe URLs are rewritten with safeUrl.
  */
 export function sanitizeHtml(html) {
-  let out = String(html ?? "");
-
-  out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
-  out = out.replace(
-    /<\/?(script|iframe|object|embed|link|meta|base|svg|math|template)\b[^>]*>/gi,
-    "",
-  );
-  out = out.replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
-  out = out.replace(
-    /\s(href|src|action|formaction|poster|xlink:href)\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/gi,
-    (_match, attr, _quoted, doubleQuoted, singleQuoted, bare) => {
-      const raw = doubleQuoted ?? singleQuoted ?? bare ?? "";
-      return ` ${attr}="${escapeHtml(safeUrl(raw))}"`;
+  return sanitize(String(html ?? ""), {
+    allowedTags: ALLOWED_TAGS,
+    allowedAttributes: ALLOWED_ATTRIBUTES,
+    allowedSchemes: ["http", "https", "mailto"],
+    allowedSchemesByTag: {
+      img: ["http", "https"],
+      video: ["http", "https"],
     },
-  );
-
-  return out;
+    allowProtocolRelative: false,
+    transformTags: {
+      "*": (tagName, attribs) => {
+        const next = { ...attribs };
+        if (next.href) next.href = safeUrl(next.href);
+        if (next.src) next.src = safeUrl(next.src);
+        if (next.action) next.action = safeUrl(next.action);
+        if (next.style) next.style = safeStyle(next.style);
+        return { tagName, attribs: next };
+      },
+    },
+  });
 }

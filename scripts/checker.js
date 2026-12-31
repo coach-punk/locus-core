@@ -300,6 +300,8 @@ export function checkOrphans() {
 
   const orphans = [];
   for (const rel of allConceptFiles) {
+    const source = fs.readFileSync(path.join(ROOT_DIR, rel), "utf8");
+    if (/^---\r?\n[\s\S]*?^draft:\s*true\s*$/m.test(source)) continue;
     const publicRel = rel.replace(/^samples\//, "");
     const base = publicRel.replace(/\.(md|mdx)$/, "");
     const plainName = path.basename(base);
