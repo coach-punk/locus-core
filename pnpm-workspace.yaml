@@ -7,8 +7,9 @@ minimumReleaseAgeExclude:
   - "@sveltia/cms@5.27.0"
 overrides:
   vite@*: "catalog:"
-  ws: ">=8.23.4"
-  parse5: ">=8.1.1"
+  ws: "8.23.4"
+  parse5: "8.1.1"
+  hast-util-raw: "9.2.1"
 peerDependencyRules:
   allowAny:
     - vite
