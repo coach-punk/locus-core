@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
@@ -75,6 +76,25 @@ test("legacy tweet fields stay hidden without defaults", () => {
     assert.match(config, new RegExp(`name: ${key}, widget: hidden`));
     assert.doesNotMatch(config, new RegExp(`name: ${key}, widget: (string|number)`));
   }
+});
+
+test("admin media stays in a size-capped image folder", () => {
+  const config = fs.readFileSync(path.join(ROOT, "admin", "config.yml"), "utf8");
+  const local = fs.readFileSync(path.join(ROOT, "admin", "config.local.yml"), "utf8");
+  assert.match(config, /media_folder: public\/images/);
+  assert.match(config, /max_file_size: 2097152/);
+  assert.match(local, /media_folder: samples\/images/);
+  assert.match(local, /max_file_size: 2097152/);
+});
+
+test("production admin build rejects the placeholder authenticator host", () => {
+  const result = spawnSync(process.execPath, ["scripts/build-admin.js"], {
+    cwd: ROOT,
+    env: { ...process.env, LOCUS_ADMIN_PROFILE: "site" },
+    encoding: "utf8",
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /placeholder authenticator host/);
 });
 
 test("local admin config stays on samples", () => {

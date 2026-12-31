@@ -9,8 +9,14 @@ backend:
 
 publish_mode: editorial_workflow
 
-media_folder: public
+media_folder: public/images
 public_folder: /images
+media_libraries:
+  all:
+    max_file_size: 2097152
+  default:
+    config:
+      max_file_size: 2097152
 
 collections:
   - name: posts_md
